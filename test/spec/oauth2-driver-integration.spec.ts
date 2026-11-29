@@ -131,7 +131,7 @@ describe('Real OAuth2 driver and RBAC HTTP integration', () => {
 		}
 		await authz.principalRolesRepo.update({
 			where: { id: assignment.id },
-			set: { deactivate_timestamp: new Date() },
+			set: { deactivated_at: new Date() },
 		});
 	});
 
@@ -140,12 +140,12 @@ describe('Real OAuth2 driver and RBAC HTTP integration', () => {
 		await oauth2.deactivatePrincipal(principalId);
 		expect((await request(token)).status).toBe(401);
 		await oauth2.principalRepo.update({
-			set: { deactivate_timestamp: null }, where: { id: principalId },
+			set: { deactivated_at: null }, where: { id: principalId },
 		});
 		await oauth2.revokeAllCredentials(principalId);
 		expect((await request(token)).status).toBe(401);
 		await oauth2.credentialsRepo.update({
-			set: { deactivate_timestamp: null }, where: { client_id: 'client' },
+			set: { deactivated_at: null }, where: { client_id: 'client' },
 		});
 		expect(handled).toBe(0);
 	});

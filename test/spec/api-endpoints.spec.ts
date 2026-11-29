@@ -252,7 +252,7 @@ describe('RBAC Authorization API Endpoints', () => {
 				type: 'user',
 				login: 'authenticated-user',
 				name: 'Authenticated User',
-				create_timestamp: new Date(),
+				created_at: new Date(),
 			};
 			const evaluate = spyOn(auth, 'evaluate').and.resolveTo({
 				allowed: true,

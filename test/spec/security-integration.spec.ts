@@ -96,11 +96,11 @@ describe('OAuth2 and RBAC HTTP enforcement', () => {
 		});
 		admin = {
 			id: randomUUID(), type: 'user', login: 'admin', name: 'Admin',
-			create_timestamp: new Date(),
+			created_at: new Date(),
 		};
 		user = {
 			id: randomUUID(), type: 'user', login: 'user', name: 'User',
-			create_timestamp: new Date(),
+			created_at: new Date(),
 		};
 		await principals.insert({ records: [admin, user] });
 		auth = new RbacAuthorization({ db });
@@ -255,7 +255,7 @@ describe('OAuth2 and RBAC HTTP enforcement', () => {
 						const record = await auth.principalRolesRepo.findOne({
 							where: { id },
 						});
-						expect(record?.deactivate_timestamp)
+						expect(record?.deactivated_at)
 							.toEqual(jasmine.any(Date));
 						expect((await auth.evaluate({
 							principal: user, action,
@@ -320,24 +320,24 @@ describe('OAuth2 and RBAC HTTP enforcement', () => {
 			path: '/rbac/roles/search',
 			columns: [
 				'id', 'name', 'description',
-				'create_timestamp', 'deactivate_timestamp',
+				'created_at', 'deactivated_at',
 			],
 		},
 		{
 			path: '/rbac/permissions/search',
 			columns: [
-				'id', 'action', 'resource', 'description', 'create_timestamp',
+				'id', 'action', 'resource', 'description', 'created_at',
 			],
 		},
 		{
 			path: '/rbac/role-permissions/search',
-			columns: ['id', 'role_id', 'permission_id', 'create_timestamp'],
+			columns: ['id', 'role_id', 'permission_id', 'created_at'],
 		},
 		{
 			path: '/rbac/principal-roles/search',
 			columns: [
 				'id', 'principal_id', 'role_id',
-				'create_timestamp', 'deactivate_timestamp',
+				'created_at', 'deactivated_at',
 			],
 		},
 	];

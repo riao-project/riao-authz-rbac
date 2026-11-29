@@ -22,8 +22,8 @@ export interface RbacRole {
 	id: DatabaseRecordId;
 	name: string;
 	description?: string;
-	create_timestamp: Date;
-	deactivate_timestamp?: Date;
+	created_at: Date;
+	deactivated_at?: Date;
 }
 
 export interface RbacPermission {
@@ -31,22 +31,22 @@ export interface RbacPermission {
 	action: string;
 	resource: string | null;
 	description?: string;
-	create_timestamp: Date;
+	created_at: Date;
 }
 
 export interface RbacRolePermission {
 	id: DatabaseRecordId;
 	role_id: DatabaseRecordId;
 	permission_id: DatabaseRecordId;
-	create_timestamp: Date;
+	created_at: Date;
 }
 
 export interface RbacPrincipalRole {
 	id: DatabaseRecordId;
 	principal_id: DatabaseRecordId;
 	role_id: DatabaseRecordId;
-	create_timestamp: Date;
-	deactivate_timestamp?: Date | null;
+	created_at: Date;
+	deactivated_at?: Date | null;
 }
 
 export type RbacAuthorizationOptions = AuthorizationOptions;
@@ -114,7 +114,7 @@ export class RbacAuthorization extends Authorization<
 		}
 
 		const { id } = await this.rolesRepo.insertOne({
-			record: { ...options, create_timestamp: new Date() },
+			record: { ...options, created_at: new Date() },
 		});
 
 		if (id === undefined) {
@@ -147,7 +147,7 @@ export class RbacAuthorization extends Authorization<
 		}
 
 		const { id } = await this.permissionsRepo.insertOne({
-			record: { ...options, resource, create_timestamp: new Date() },
+			record: { ...options, resource, created_at: new Date() },
 		});
 
 		if (id === undefined) {
@@ -168,7 +168,7 @@ export class RbacAuthorization extends Authorization<
 		const existing = await this.rolePermissionsRepo.findOne({ where });
 		if (!existing) {
 			await this.rolePermissionsRepo.insertOne({
-				record: { ...where, create_timestamp: new Date() },
+				record: { ...where, created_at: new Date() },
 			});
 		}
 	}
@@ -183,16 +183,16 @@ export class RbacAuthorization extends Authorization<
 		const existing = await this.principalRolesRepo.findOne({ where });
 
 		if (existing) {
-			if (existing.deactivate_timestamp) {
+			if (existing.deactivated_at) {
 				await this.principalRolesRepo.update({
 					where: { id: existing.id },
-					set: { deactivate_timestamp: null },
+					set: { deactivated_at: null },
 				});
 			}
 		}
 		else {
 			await this.principalRolesRepo.insertOne({
-				record: { ...where, create_timestamp: new Date() },
+				record: { ...where, created_at: new Date() },
 			});
 		}
 	}
@@ -261,7 +261,7 @@ export class RbacAuthorization extends Authorization<
 		const assignments = await this.principalRolesRepo.find({
 			where: {
 				principal_id: principalId,
-				deactivate_timestamp: null,
+				deactivated_at: null,
 			} as KeyValExpression<RbacPrincipalRole>,
 		});
 

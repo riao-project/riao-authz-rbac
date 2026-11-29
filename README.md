@@ -171,7 +171,7 @@ const assignment = await rbac.principalRolesRepo.findOne({
 if (assignment) {
 	await rbac.principalRolesRepo.update({
 		where: { id: assignment.id },
-		set: { deactivate_timestamp: new Date() }
+		set: { deactivated_at: new Date() }
 	});
 }
 ```
@@ -188,15 +188,15 @@ interface RbacRole {
 	id: DatabaseRecordId;
 	name: string;
 	description?: string;
-	create_timestamp: Date;
-	deactivate_timestamp?: Date;
+	created_at: Date;
+	deactivated_at?: Date;
 }
 ```
 
 **Properties:**
 - `name`: Unique identifier for the role (e.g., "editor", "viewer", "admin")
 - `description`: Optional description of the role's purpose
-- `deactivate_timestamp`: When set, indicates the role is inactive
+- `deactivated_at`: When set, indicates the role is inactive
 
 ### Permissions
 
@@ -208,7 +208,7 @@ interface RbacPermission {
 	action: string;
 	resource: string | null;
 	description?: string;
-	create_timestamp: Date;
+	created_at: Date;
 }
 ```
 
@@ -229,7 +229,7 @@ interface RbacRolePermission {
 	id: DatabaseRecordId;
 	role_id: DatabaseRecordId;
 	permission_id: DatabaseRecordId;
-	create_timestamp: Date;
+	created_at: Date;
 }
 ```
 
@@ -242,8 +242,8 @@ interface RbacPrincipalRole {
 	id: DatabaseRecordId;
 	principal_id: DatabaseRecordId;
 	role_id: DatabaseRecordId;
-	create_timestamp: Date;
-	deactivate_timestamp?: Date;
+	created_at: Date;
+	deactivated_at?: Date;
 }
 ```
 

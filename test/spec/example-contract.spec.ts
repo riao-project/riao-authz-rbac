@@ -77,7 +77,7 @@ describe('RBAC server example contract', () => {
 		expect(repo.find).toHaveBeenCalledTimes(1);
 		const query: { where?: unknown } = repo.find.calls.mostRecent().args[0];
 		expect(query.where).toEqual({
-			principal_id: 'trusted-user', deactivate_timestamp: null,
+			principal_id: 'trusted-user', deactivated_at: null,
 		});
 	});
 });
