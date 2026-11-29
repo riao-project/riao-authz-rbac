@@ -27,7 +27,7 @@ export class SearchRolePermissionsEndpoint
 			id: { column: 'id' },
 			role_id: { column: 'role_id' },
 			permission_id: { column: 'permission_id' },
-			create_timestamp: { column: 'create_timestamp' },
+			created_at: { column: 'created_at' },
 		};
 	}
 }

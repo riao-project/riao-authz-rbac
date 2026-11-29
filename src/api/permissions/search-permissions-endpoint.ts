@@ -28,7 +28,7 @@ export class SearchPermissionsEndpoint
 			action: { column: 'action' },
 			resource: { column: 'resource' },
 			description: { column: 'description' },
-			create_timestamp: { column: 'create_timestamp' },
+			created_at: { column: 'created_at' },
 		};
 	}
 }

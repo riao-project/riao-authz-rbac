@@ -27,8 +27,8 @@ export class SearchPrincipalRolesEndpoint
 			id: { column: 'id' },
 			principal_id: { column: 'principal_id' },
 			role_id: { column: 'role_id' },
-			create_timestamp: { column: 'create_timestamp' },
-			deactivate_timestamp: { column: 'deactivate_timestamp' },
+			created_at: { column: 'created_at' },
+			deactivated_at: { column: 'deactivated_at' },
 		};
 	}
 }

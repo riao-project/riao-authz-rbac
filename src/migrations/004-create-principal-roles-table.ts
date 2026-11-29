@@ -29,7 +29,7 @@ export class CreatePrincipalRolesTableMigration extends Migration {
 				},
 				CreateTimestampColumn,
 				{
-					name: 'deactivate_timestamp',
+					name: 'deactivated_at',
 					type: ColumnType.TIMESTAMP,
 				},
 			],

@@ -26,18 +26,18 @@
 		"publish": "npm run script -- publish"
 	},
 	"dependencies": {
-		"@riao/dbal": "^3.8.0",
-		"@riao/iam": "^5.0.2",
-		"@riao/rest": "^3.0.0",
+		"@riao/dbal": "^4.0.0",
+		"@riao/iam": "^6.0.0",
+		"@riao/rest": "^4.0.0",
 		"api-machine": "^2.0.2",
 		"hidi": "^3.0.0",
 		"valsan": "^3.0.0"
 	},
 	"devDependencies": {
 		"@istanbuljs/nyc-config-typescript": "^1.0.2",
-		"@riao/authn-oauth2-client-cred": "^2.0.0",
-		"@riao/cli": "^3.0.1",
-		"@riao/postgres": "^3.5.0",
+		"@riao/authn-oauth2-client-cred": "^3.0.0",
+		"@riao/cli": "^4.0.1",
+		"@riao/postgres": "^4.0.0",
 		"@types/jasmine": "^5.1.4",
 		"@types/node": "^18.19.39",
 		"@typescript-eslint/eslint-plugin": "^7.13.1",

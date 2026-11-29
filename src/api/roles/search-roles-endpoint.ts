@@ -26,8 +26,8 @@ export class SearchRolesEndpoint extends RiaoSearchEndpoint<SearchRole> {
 			id: { column: 'id' },
 			name: { column: 'name' },
 			description: { column: 'description' },
-			create_timestamp: { column: 'create_timestamp' },
-			deactivate_timestamp: { column: 'deactivate_timestamp' },
+			created_at: { column: 'created_at' },
+			deactivated_at: { column: 'deactivated_at' },
 		};
 	}
 }

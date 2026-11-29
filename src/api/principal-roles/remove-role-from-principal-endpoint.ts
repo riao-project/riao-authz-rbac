@@ -45,7 +45,7 @@ export class RemoveRoleFromPrincipalEndpoint extends RiaoDeleteEndpoint<Database
 		await this.findOneOr404(id);
 		await this.auth.principalRolesRepo.update({
 			where: { id },
-			set: { deactivate_timestamp: new Date() },
+			set: { deactivated_at: new Date() },
 		});
 
 		return {};

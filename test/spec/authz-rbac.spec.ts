@@ -59,7 +59,7 @@ describe('RBAC Authorization', () => {
 					login: 'test_user_' + Date.now(),
 					name: 'Test User',
 					type: 'user',
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				} as unknown as Principal,
 			});
 		testPrincipalId = (inserted as unknown as { id: string }).id;
@@ -118,12 +118,12 @@ describe('RBAC Authorization', () => {
 			await rbac.assignRole({ roleId, principalId: testPrincipalId });
 			const where = { role_id: roleId, principal_id: testPrincipalId };
 			await principalRolesRepo.update({
-				where, set: { deactivate_timestamp: new Date() },
+				where, set: { deactivated_at: new Date() },
 			});
 			await rbac.assignRole({ roleId, principalId: testPrincipalId });
 			const assignments = await principalRolesRepo.find({ where });
 			expect(assignments.length).toBe(1);
-			expect(assignments[0].deactivate_timestamp).toBeNull();
+			expect(assignments[0].deactivated_at).toBeNull();
 			expect(await rbac.isAuthorized({
 				principal: testPrincipal,
 				action: 'reactivate', resource: testPrincipalId,
@@ -170,7 +170,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'viewer_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -179,7 +179,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -201,7 +201,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -210,7 +210,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'editor_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -220,7 +220,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -229,7 +229,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -258,7 +258,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -267,7 +267,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'editor_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -277,7 +277,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -286,7 +286,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -307,7 +307,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: null,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -316,7 +316,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'generic_role_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -326,7 +326,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -335,7 +335,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -358,7 +358,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -367,7 +367,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: action,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -377,17 +377,17 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
-			// Assign role to principal with deactivate_timestamp
+			// Assign role to principal with deactivated_at
 			await principalRolesRepo.insertOne({
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
-					deactivate_timestamp: new Date(),
+					created_at: new Date(),
+					deactivated_at: new Date(),
 				},
 			});
 
@@ -420,7 +420,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: 'files',
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -429,7 +429,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'contributor_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -439,7 +439,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -448,7 +448,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -467,7 +467,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'viewer_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -477,7 +477,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -500,7 +500,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -509,7 +509,7 @@ describe('RBAC Authorization', () => {
 			const role1Inserted = await rolesRepo.insertOne({
 				record: {
 					name: 'role1_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const role1Id = (role1Inserted as unknown as { id: string }).id;
@@ -517,7 +517,7 @@ describe('RBAC Authorization', () => {
 			const role2Inserted = await rolesRepo.insertOne({
 				record: {
 					name: 'role2_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const role2Id = (role2Inserted as unknown as { id: string }).id;
@@ -527,7 +527,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: role2Id,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -536,7 +536,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: role1Id,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -544,7 +544,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: role2Id,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -565,7 +565,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: 'data',
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -574,7 +574,7 @@ describe('RBAC Authorization', () => {
 			const role1Inserted = await rolesRepo.insertOne({
 				record: {
 					name: 'role1_deact_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const role1Id = (role1Inserted as unknown as { id: string }).id;
@@ -582,7 +582,7 @@ describe('RBAC Authorization', () => {
 			const role2Inserted = await rolesRepo.insertOne({
 				record: {
 					name: 'role2_deact_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const role2Id = (role2Inserted as unknown as { id: string }).id;
@@ -592,7 +592,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: role1Id,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -600,7 +600,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: role2Id,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -609,8 +609,8 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: role1Id,
-					create_timestamp: new Date(),
-					deactivate_timestamp: new Date(),
+					created_at: new Date(),
+					deactivated_at: new Date(),
 				},
 			});
 
@@ -618,8 +618,8 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: role2Id,
-					create_timestamp: new Date(),
-					deactivate_timestamp: new Date(),
+					created_at: new Date(),
+					deactivated_at: new Date(),
 				},
 			});
 
@@ -639,7 +639,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: 'documents',
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -648,7 +648,7 @@ describe('RBAC Authorization', () => {
 			const role1Inserted = await rolesRepo.insertOne({
 				record: {
 					name: 'role1_mixed_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const role1Id = (role1Inserted as unknown as { id: string }).id;
@@ -656,7 +656,7 @@ describe('RBAC Authorization', () => {
 			const role2Inserted = await rolesRepo.insertOne({
 				record: {
 					name: 'role2_mixed_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const role2Id = (role2Inserted as unknown as { id: string }).id;
@@ -666,7 +666,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: role1Id,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -674,7 +674,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: role2Id,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -683,8 +683,8 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: role1Id,
-					create_timestamp: new Date(),
-					deactivate_timestamp: new Date(),
+					created_at: new Date(),
+					deactivated_at: new Date(),
 				},
 			});
 
@@ -692,7 +692,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: role2Id,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -719,7 +719,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: resource1,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -727,7 +727,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: resource2,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const perm2Id = (perm2Inserted as unknown as { id: string }).id;
@@ -736,7 +736,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: resource3,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -744,7 +744,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'coverage_role_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -754,7 +754,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: perm2Id,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -763,7 +763,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -802,7 +802,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: resource1,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const perm1Id = (perm1Inserted as unknown as { id: string }).id;
@@ -811,7 +811,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: resource2,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -819,7 +819,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'partial_role_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -829,7 +829,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: perm1Id,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -838,7 +838,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -873,7 +873,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						action,
 						resource: resource1,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 				const perm1Id = (perm1Inserted as unknown as { id: string }).id;
@@ -882,7 +882,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						action,
 						resource: resource2,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 
@@ -890,7 +890,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						action,
 						resource: resource3,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 
@@ -898,7 +898,7 @@ describe('RBAC Authorization', () => {
 				const roleInserted = await rolesRepo.insertOne({
 					record: {
 						name: 'nocov_role_' + Date.now(),
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 				const roleId = (roleInserted as unknown as { id: string }).id;
@@ -909,7 +909,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						role_id: roleId,
 						permission_id: perm1Id,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 
@@ -918,7 +918,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						principal_id: testPrincipalId,
 						role_id: roleId,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 
@@ -957,7 +957,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -966,7 +966,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'error_role_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -976,7 +976,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -985,7 +985,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1002,7 +1002,7 @@ describe('RBAC Authorization', () => {
 				return originalFind.call(rbac.principalRolesRepo, {
 					where: {
 						principal_id: testPrincipalId,
-						deactivate_timestamp: null,
+						deactivated_at: null,
 					},
 				});
 			};
@@ -1031,7 +1031,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						action,
 						resource: res1,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 				const p1Id = (p1Inserted as unknown as { id: string }).id;
@@ -1040,7 +1040,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						action,
 						resource: res2,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 
@@ -1048,7 +1048,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						action,
 						resource: res3,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 
@@ -1056,7 +1056,7 @@ describe('RBAC Authorization', () => {
 				const roleInserted = await rolesRepo.insertOne({
 					record: {
 						name: 'test_role_' + Date.now(),
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 				const roleId = (roleInserted as unknown as { id: string }).id;
@@ -1066,7 +1066,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						role_id: roleId,
 						permission_id: p1Id,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 
@@ -1075,7 +1075,7 @@ describe('RBAC Authorization', () => {
 					record: {
 						principal_id: testPrincipalId,
 						role_id: roleId,
-						create_timestamp: new Date(),
+						created_at: new Date(),
 					},
 				});
 
@@ -1113,7 +1113,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const permId = (permInserted as unknown as { id: string }).id;
@@ -1122,7 +1122,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'vrole_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -1132,7 +1132,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: permId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1141,7 +1141,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1179,7 +1179,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: res1,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const p1Id = (p1Inserted as unknown as { id: string }).id;
@@ -1188,7 +1188,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: res2,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1196,7 +1196,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: res3,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1205,7 +1205,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'empty_role_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -1215,7 +1215,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: p1Id,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1224,7 +1224,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1264,7 +1264,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: res1,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1272,7 +1272,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					action,
 					resource: res2,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const perm2Id = (perm2Inserted as unknown as { id: string }).id;
@@ -1282,7 +1282,7 @@ describe('RBAC Authorization', () => {
 			const roleInserted = await rolesRepo.insertOne({
 				record: {
 					name: 'regression_role_' + Date.now(),
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 			const roleId = (roleInserted as unknown as { id: string }).id;
@@ -1291,7 +1291,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					role_id: roleId,
 					permission_id: perm2Id,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
@@ -1300,7 +1300,7 @@ describe('RBAC Authorization', () => {
 				record: {
 					principal_id: testPrincipalId,
 					role_id: roleId,
-					create_timestamp: new Date(),
+					created_at: new Date(),
 				},
 			});
 
